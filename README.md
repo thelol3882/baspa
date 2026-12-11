@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/banner-dark.svg">
+  <img src="docs/images/banner-light.svg" width="100%" alt="baspa (баспа, bahs-PAH): Kazakh for print, and a printing house">
+</picture>
+
 # baspa
 
 *Баспа* is Kazakh for print, and for a printing house.
