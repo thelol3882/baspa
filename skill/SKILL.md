@@ -79,14 +79,18 @@ so client data never reaches the repo; only `*-sample` documents are committed.
 | Letter, invoice, one-pager | `DocHeader` |
 | Titled part | `Section` (`newPage` to start on a new page) |
 | Key numbers | `StatGrid` |
-| Data rows | `Table` (header repeats on each page, rows never split; `summary` for totals rows, `dense`, `numbered`) |
+| Data rows | `Table` (header repeats on each page, rows never split; `summary` for totals rows, `rowHeader` when the first column names the row, `dense`, `numbered`) |
 | Money summary | `Totals` |
 | Label/value details | `KeyValue` |
+| Summary at the top | `KeyPoints` (numbered points: bold line, detail under it) |
+| Statuses or process steps | `Flow` (steps joined by arrows, `branches` for side exits) |
+| Two things side by side | `Compare` (in scope / out of scope, option A / option B) |
+| Links and references | `Sources` (full address printed and clickable, long ones wrap) |
 | Note or warning | `Callout` with `tone` |
 | Status | `Badge` |
 | Signatures | `SignatureBlock` (empty lines to sign by hand) |
 | Layout | `Columns`, `KeepTogether`, `PageBreak`, `Landscape`, `Divider`, `Spacer` |
-| Text | `Text` (`lead`, `small`, `muted`), `Mark`, `Code`, `List`, `Heading`, `Figure` |
+| Text | `Text` (`lead`, `small`, `muted`), `Mark`, `Code`, `List` (`ordered`, `check` for checklists), `Heading`, `Figure` |
 
 Rules:
 

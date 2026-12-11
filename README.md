@@ -39,8 +39,9 @@ font, so switching the preset restyles the whole document.
 
 Primitives (`Table`, `Callout`, `Badge`, `KeyValue`, `List`, `Code`, `Columns`,
 `PageBreak`, `Landscape`, `Figure`) and bigger blocks (`Cover`, `DocHeader`,
-`Section`, `StatGrid`, `Totals`, `SignatureBlock`) are enough for reports,
-invoices, letters and course papers.
+`Section`, `StatGrid`, `Totals`, `SignatureBlock`, `KeyPoints`, `Flow`,
+`Compare`, `Sources`) are enough for reports, estimates, plans, invoices,
+letters and course papers.
 
 The pictures above are drawn from the components and the sample's data, not
 screenshots of a print.
@@ -72,7 +73,7 @@ presets-local/<id>/    your client presets, gitignored
 src/tokens/            token types, tokens → CSS variables, preset context
 src/print/             base print CSS, @page rules (margins, header, footer, page numbers)
 src/primitives/        Heading, Text, Table, Callout, Badge, KeyValue, List, Columns, PageBreak, Landscape, Figure
-src/blocks/            Cover, DocHeader, Section, StatGrid, Totals, SignatureBlock
+src/blocks/            Cover, DocHeader, Section, StatGrid, Totals, SignatureBlock, KeyPoints, Flow, Compare, Sources
 src/documents/<slug>/  one folder per document: index.tsx (meta) + Body.tsx (content)
 scripts/               render, html, list, new:preset, new:doc
 skill/SKILL.md         the Claude skill that drives this kit
