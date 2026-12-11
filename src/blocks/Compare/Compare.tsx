@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Icon, type IconName } from '@/primitives/Icon/Icon';
 import s from './Compare.module.css';
 
 type Tone = 'neutral' | 'brand' | 'success' | 'warning' | 'danger' | 'info';
@@ -12,13 +13,13 @@ export interface ComparePanel {
   children?: ReactNode;
 }
 
-const MARK: Record<Tone, string> = {
-  success: '✓',
-  danger: '✕',
-  neutral: '•',
-  brand: '•',
-  warning: '!',
-  info: '•',
+const MARK: Record<Tone, IconName> = {
+  success: 'check',
+  danger: 'cross',
+  neutral: 'dot',
+  brand: 'dot',
+  warning: 'bang',
+  info: 'dot',
 };
 
 /**
@@ -37,8 +38,8 @@ export function Compare({ panels }: { panels: ComparePanel[] }) {
               <ul className={s.items}>
                 {p.items.map((it, j) => (
                   <li key={j}>
-                    <span className={s.mark} aria-hidden>
-                      {MARK[tone]}
+                    <span className={s.mark}>
+                      <Icon name={MARK[tone]} size="0.95em" />
                     </span>
                     <span>{it}</span>
                   </li>

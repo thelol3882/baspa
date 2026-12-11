@@ -8,3 +8,4 @@ export { Columns, KeepTogether, Divider, Spacer } from './Layout/Layout';
 export { List } from './List/List';
 export { PageBreak, Landscape } from './Break/Break';
 export { Figure } from './Figure/Figure';
+export { Icon, type IconName } from './Icon/Icon';

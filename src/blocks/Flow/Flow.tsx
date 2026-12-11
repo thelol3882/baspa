@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Icon } from '@/primitives/Icon/Icon';
 import s from './Flow.module.css';
 
 type Tone = 'neutral' | 'brand' | 'success' | 'warning' | 'danger' | 'info';
@@ -40,6 +41,11 @@ export function Flow({ steps, branches = [] }: Props) {
             <li key={i} className={s.step} data-tone={st.tone ?? (last ? 'brand' : 'neutral')} data-last={last || undefined}>
               <span className={s.label}>{st.label}</span>
               {st.note && <span className={s.note}>{st.note}</span>}
+              {!last && (
+                <span className={s.next}>
+                  <Icon name="arrow" />
+                </span>
+              )}
             </li>
           );
         })}
@@ -49,8 +55,8 @@ export function Flow({ steps, branches = [] }: Props) {
           {branches.map((b, i) => (
             <li key={i} data-tone={b.tone ?? 'neutral'}>
               <span className={s.when}>{b.when}</span>
-              <span className={s.arrow} aria-hidden>
-                →
+              <span className={s.arrow}>
+                <Icon name="arrow" size="0.9em" />
               </span>
               <span className={s.to}>{b.to}</span>
             </li>

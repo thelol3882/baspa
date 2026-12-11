@@ -23,16 +23,15 @@
   background: color-mix(in srgb, var(--tone) 7%, var(--c-paper));
 }
 /* Arrow in the gap after every step but the last. */
-.step:not([data-last])::after {
-  content: '→';
+.next {
   position: absolute;
   right: calc(var(--space-4) * -1);
   width: var(--space-4);
   top: 50%;
   transform: translateY(-50%);
-  text-align: center;
+  display: flex;
+  justify-content: center;
   color: var(--c-primary);
-  font-weight: 700;
 }
 .step[data-last] {
   background: var(--tone);
@@ -84,7 +83,7 @@
 }
 .arrow {
   color: var(--tone);
-  font-weight: 700;
+  align-self: center;
 }
 .to {
   font-weight: 600;
