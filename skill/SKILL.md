@@ -52,10 +52,14 @@ npm run new:preset -- <id> --shared    # generic preset worth sharing → preset
 ```
 
 Edit the new preset's `tokens.ts` (typed; `npm run check` catches mistakes) and put
-the logo next to it, imported in `index.ts`. For fonts, install the
-`@fontsource-variable/<font>` package (or `@fontsource/<font>`) and import its
-CSS in `index.ts`. Never rely on system or Google-hosted fonts: the PDF must
-render the same everywhere.
+the logo next to it, imported in `index.ts`. For fonts, install the static
+`@fontsource/<font>` package and import one CSS file per weight in `index.ts`
+(`@fontsource/onest/400.css`, `500`, `600`, `700`); the token's family is the
+plain name (`'Onest'`). Never use the `@fontsource-variable/*` packages:
+Chromium embeds variable fonts as Type 3 glyph drawings, so the PDF text can't
+be selected or copied in many viewers. `headingWeight` must be a weight you
+imported. Never rely on system or Google-hosted fonts: the PDF must render the
+same everywhere.
 
 **Cyrillic check.** Many brand fonts (Outfit, Plus Jakarta Sans, most display
 fonts) have no Russian or Kazakh letters. For ru/kk documents, put a covering
@@ -88,6 +92,7 @@ so client data never reaches the repo; only `*-sample` documents are committed.
 | Links and references | `Sources` (full address printed and clickable, long ones wrap) |
 | Note or warning | `Callout` with `tone` |
 | Status | `Badge` |
+| Check, cross, dot, arrow marks | `Icon` (drawn as SVG; brand fonts rarely have ✓ ✕ ■ →) |
 | Signatures | `SignatureBlock` (empty lines to sign by hand) |
 | Layout | `Columns`, `KeepTogether`, `PageBreak`, `Landscape`, `Divider`, `Spacer` |
 | Text | `Text` (`lead`, `small`, `muted`), `Mark`, `Code`, `List` (`ordered`, `check` for checklists), `Heading`, `Figure` |
@@ -111,11 +116,38 @@ npm run check                                # types
 npm run render -- --doc <slug> --png         # → out/<slug>.pdf (+ page PNGs if poppler is installed)
 ```
 
-If no browser starts, the script prints the fixes: `npx playwright install
-chromium --only-shell`, or `PDF_CHANNEL=chrome` to use the installed Chrome.
-Chrome/Chromium 131+ is needed for the page-margin header and footer. If no
-browser can run at all, `npm run html -- --doc <slug>` makes one self-contained
-HTML file that the user can print from Chrome (Save as PDF, background graphics on).
+The script tries browsers in order and uses the first that starts:
+`CHROME_PATH`, `PDF_CHANNEL`, Playwright's Chromium, an installed Chrome, then
+Chromium from npm (`@sparticuz/chromium`, only if installed). Chrome/Chromium
+131+ is needed for the page-margin header and footer.
+
+Exit code 2 means no browser started. Work down this chain, and stop at the
+first step that gives a PDF:
+
+1. `npx playwright install chromium --only-shell`, then render again.
+2. `PDF_CHANNEL=chrome npm run render -- --doc <slug>` if Chrome is installed.
+3. `npm install --no-save @sparticuz/chromium`, then render again. This gets
+   Chromium from the npm registry, which works in sandboxes that block
+   Playwright's download host but allow npm.
+4. Only if all of these fail: `npm run html -- --doc <slug>` makes one
+   self-contained HTML file to print from Chrome (Save as PDF, background
+   graphics on). Hand it over as HTML and say in one line why: which steps
+   failed and with what error. Never present HTML as if it were the PDF.
+
+Exit code 1 after "The PDF failed its checks" means the file is written but
+broken in a way the eye can't see. The script checks that:
+
+- text can be extracted and the page's words, Cyrillic included, copy out
+  correctly (needs poppler's `pdftotext`; it says when it skipped this);
+- every link on the page became a clickable link in the PDF;
+- no font is embedded as Type 3 (variable fonts, emoji, symbols borrowed from
+  system fonts).
+
+Fix the cause and render again; never hand over a PDF that failed its checks.
+Symbols like ✓ ✕ ■ → are missing from most brand fonts: use the `Icon`
+primitive instead of typing them. Don't use CSS `filter`, `backdrop-filter`,
+`mix-blend-mode`, blurred `text-shadow` or text drawn in canvas or as SVG
+paths: Chromium rasterizes those regions and the text in them stops being text.
 
 Then **look at the PDF** (read it, or the PNGs) before handing it over:
 

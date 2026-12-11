@@ -12,7 +12,7 @@ PDF.
 
 ```bash
 npm install
-npx playwright install chromium --only-shell   # or use your Chrome: PDF_CHANNEL=chrome
+npx playwright install chromium --only-shell   # or PDF_CHANNEL=chrome, or npm install --no-save @sparticuz/chromium
 npm run render -- --doc report-sample --png    # → out/report-sample.pdf
 ```
 
@@ -38,7 +38,7 @@ font, so switching the preset restyles the whole document.
 ![The kit's components drawn with the default preset](docs/images/components.svg)
 
 Primitives (`Table`, `Callout`, `Badge`, `KeyValue`, `List`, `Code`, `Columns`,
-`PageBreak`, `Landscape`, `Figure`) and bigger blocks (`Cover`, `DocHeader`,
+`PageBreak`, `Landscape`, `Figure`, `Icon`) and bigger blocks (`Cover`, `DocHeader`,
 `Section`, `StatGrid`, `Totals`, `SignatureBlock`, `KeyPoints`, `Flow`,
 `Compare`, `Sources`) are enough for reports, estimates, plans, invoices,
 letters and course papers.
@@ -58,9 +58,13 @@ media, which Chromium supports natively:
   pages sideways for wide tables.
 - Headings never sit alone at the bottom of a page, and `thead` repeats
   natively.
-- Fonts are bundled from npm (`@fontsource`), so the output is identical on
-  every machine, Cyrillic and Kazakh included. The render step reports any
-  character that fell back to a system font.
+- Fonts are bundled from npm (`@fontsource`, static files, not variable
+  ones), so the output is identical on every machine, Cyrillic and Kazakh
+  included. The render step reports any character that fell back to a system
+  font.
+- After printing, the render step checks the PDF itself: the text can be
+  extracted and copied, every link is clickable, and no font is embedded as
+  Type 3 glyph drawings. It exits with an error when a check fails.
 
 No Paged.js: Chromium now covers everything these documents need, and skipping
 the polyfill keeps renders fast and predictable.
@@ -72,7 +76,7 @@ presets/<id>/          shared presets: tokens.ts (colors, fonts, type scale, rad
 presets-local/<id>/    your client presets, gitignored
 src/tokens/            token types, tokens → CSS variables, preset context
 src/print/             base print CSS, @page rules (margins, header, footer, page numbers)
-src/primitives/        Heading, Text, Table, Callout, Badge, KeyValue, List, Columns, PageBreak, Landscape, Figure
+src/primitives/        Heading, Text, Table, Callout, Badge, KeyValue, List, Columns, PageBreak, Landscape, Figure, Icon
 src/blocks/            Cover, DocHeader, Section, StatGrid, Totals, SignatureBlock, KeyPoints, Flow, Compare, Sources
 src/documents/<slug>/  one folder per document: index.tsx (meta) + Body.tsx (content)
 scripts/               render, html, list, new:preset, new:doc
@@ -84,7 +88,7 @@ skill/SKILL.md         the Claude skill that drives this kit
 | Command | What it does |
 |---|---|
 | `npm run dev` | Live preview at `localhost:5173/?doc=<slug>` (Chrome's print preview shows real pages) |
-| `npm run render -- --doc <slug> [--out file.pdf] [--png]` | Build and print to PDF; warns on missing fonts and system-font fallback |
+| `npm run render -- --doc <slug> [--out file.pdf] [--png]` | Build and print to PDF; warns on missing fonts and system-font fallback, fails if text or links didn't survive |
 | `npm run html -- --doc <slug>` | One self-contained HTML file to print from any Chrome |
 | `npm run new:preset -- <id> [--shared]` | New preset from `default`, in `presets-local/` unless `--shared` |
 | `npm run new:doc -- <slug> --preset <id> --lang ru --title "…"` | New document skeleton |
