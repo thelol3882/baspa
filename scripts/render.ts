@@ -4,9 +4,17 @@
  *   npm run render -- --doc report-sample            → out/report-sample.pdf
  *   npm run render -- --doc x --out ~/Desktop/x.pdf --png
  *
- * Browser: Playwright's Chromium (npx playwright install chromium --only-shell),
- * or an installed Chrome with PDF_CHANNEL=chrome, or any binary via CHROME_PATH.
+ * Browser, first one that starts wins:
+ *   1. CHROME_PATH=/path/to/chrome (only this one when set)
+ *   2. PDF_CHANNEL=chrome or msedge (only this one when set)
+ *   3. Playwright's Chromium (npx playwright install chromium --only-shell)
+ *   4. An installed Google Chrome
+ *   5. Chromium from npm (npm install --no-save @sparticuz/chromium), for
+ *      machines where Playwright's download host is blocked but npm isn't
  * Needs Chrome/Chromium 131+ for page-margin headers and footers.
+ *
+ * Exit codes: 0 ok, 1 the render broke, 2 no browser could start
+ * (fall back to `npm run html`).
  */
 import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdirSync, statSync, readFileSync } from 'node:fs';
@@ -20,7 +28,20 @@ const doc = requireDoc(args);
 const out = path.resolve(typeof args.out === 'string' ? args.out : path.join(outDir, `${doc}.pdf`));
 mkdirSync(path.dirname(out), { recursive: true });
 
-async function launch(): Promise<Browser> {
+/** Chromium packed into an npm package. Optional: only used when installed. */
+async function npmChromium(): Promise<Browser> {
+  const name = '@sparticuz/chromium';
+  let mod: { default: { executablePath(): Promise<string>; args: string[] } };
+  try {
+    mod = await import(name);
+  } catch {
+    throw new Error(`not installed (npm install --no-save ${name})`);
+  }
+  const executablePath = await mod.default.executablePath();
+  return chromium.launch({ executablePath, args: mod.default.args });
+}
+
+async function launch(): Promise<{ browser: Browser; via: string }> {
   const executablePath = process.env.CHROME_PATH;
   const channel = process.env.PDF_CHANNEL;
   const attempts: Array<[string, () => Promise<Browser>]> = executablePath
@@ -30,11 +51,12 @@ async function launch(): Promise<Browser> {
       : [
           ['Playwright Chromium', () => chromium.launch()],
           ['installed Chrome', () => chromium.launch({ channel: 'chrome' })],
+          ['Chromium from npm', npmChromium],
         ];
   const errors: string[] = [];
   for (const [name, fn] of attempts) {
     try {
-      return await fn();
+      return { browser: await fn(), via: name };
     } catch (e) {
       errors.push(`${name}: ${String(e).split('\n')[0]}`);
     }
@@ -47,10 +69,11 @@ async function launch(): Promise<Browser> {
       '  npx playwright install chromium --only-shell',
       '  PDF_CHANNEL=chrome npm run render -- --doc ' + doc + '   (uses your installed Chrome)',
       '  CHROME_PATH=/path/to/chrome npm run render -- --doc ' + doc,
+      '  npm install --no-save @sparticuz/chromium   (Chromium from the npm registry)',
       'Or run `npm run html -- --doc ' + doc + '` and print the HTML from Chrome (Save as PDF, margins Default, background graphics on).',
     ].join('\n'),
   );
-  process.exit(1);
+  process.exit(2);
 }
 
 if (!args['no-build']) {
@@ -60,7 +83,8 @@ const server = await preview({ root, logLevel: 'warn', preview: { port: 4719, st
 const base = server.resolvedUrls?.local[0];
 if (!base) throw new Error('vite preview did not report a URL');
 
-const browser = await launch();
+const { browser, via } = await launch();
+console.log(`Browser: ${via}, Chromium ${browser.version()}`);
 const major = Number(browser.version().split('.')[0]);
 if (major < 131) {
   console.warn(`Warning: Chromium ${browser.version()} is older than 131, so page-margin headers and footers won't print.`);
@@ -125,7 +149,6 @@ try {
   await browser.close();
   await server.close();
 }
-
 async function systemFontFallbacks(page: Page): Promise<Map<string, number>> {
   const result = new Map<string, number>();
   if (!page.context().browser()?.browserType().name().includes('chromium')) return result;
