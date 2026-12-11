@@ -1,0 +1,24 @@
+.list {
+  margin: var(--space-2) 0 var(--space-3);
+  display: grid;
+  column-gap: var(--space-4);
+}
+.list[data-columns='2'] {
+  grid-template-columns: 1fr 1fr;
+}
+.row {
+  display: grid;
+  grid-template-columns: minmax(28mm, 38%) 1fr;
+  gap: var(--space-2);
+  padding: var(--space-1) 0;
+  border-bottom: 0.5pt solid var(--c-border);
+  break-inside: avoid;
+}
+.row dt {
+  color: var(--c-ink-muted);
+  font-size: var(--fs-sm);
+}
+.row dd {
+  margin: 0;
+  font-weight: 500;
+}

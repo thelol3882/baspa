@@ -1,0 +1,7 @@
+.pageBreak {
+  break-after: page;
+  height: 0;
+}
+.landscape {
+  page: wide;
+}

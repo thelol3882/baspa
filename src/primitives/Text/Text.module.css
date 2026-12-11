@@ -1,0 +1,25 @@
+.body {}
+.lead {
+  font-size: var(--fs-lg);
+  line-height: 1.45;
+  color: var(--c-ink);
+  margin-bottom: var(--space-3);
+}
+.small {
+  font-size: var(--fs-sm);
+  color: var(--c-ink-muted);
+}
+.muted {
+  color: var(--c-ink-muted);
+}
+.mark {
+  color: var(--c-primary);
+  font-weight: 600;
+}
+.code {
+  font-family: var(--f-mono);
+  font-size: 0.9em;
+  background: var(--c-surface);
+  border-radius: calc(var(--radius) / 2);
+  padding: 0.05em 0.3em;
+}

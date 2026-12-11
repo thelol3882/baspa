@@ -1,0 +1,14 @@
+.figure {
+  margin: var(--space-3) 0;
+  break-inside: avoid;
+  text-align: center;
+}
+.figure img {
+  border-radius: var(--radius);
+  object-fit: contain;
+}
+.figure figcaption {
+  font-size: var(--fs-sm);
+  color: var(--c-ink-muted);
+  margin-top: var(--space-1);
+}

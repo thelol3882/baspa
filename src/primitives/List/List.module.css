@@ -1,0 +1,17 @@
+.ul, .ol {
+  margin: 0 0 var(--space-3);
+  padding-left: 1.3em;
+}
+.ul li, .ol li {
+  margin-bottom: var(--space-1);
+  break-inside: avoid;
+}
+.ul li::marker {
+  color: var(--c-primary);
+  content: '■  ';
+  font-size: 0.7em;
+}
+.ol li::marker {
+  color: var(--c-primary);
+  font-weight: 700;
+}

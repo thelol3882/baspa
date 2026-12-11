@@ -1,0 +1,17 @@
+.badge {
+  --tone: var(--c-ink-muted);
+  display: inline-block;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: 1.5;
+  padding: 0 0.6em;
+  border-radius: 999px;
+  color: color-mix(in srgb, var(--tone) 85%, black);
+  background: color-mix(in srgb, var(--tone) 14%, var(--c-paper));
+  white-space: nowrap;
+}
+.badge[data-tone='brand'] { --tone: var(--c-primary); }
+.badge[data-tone='success'] { --tone: var(--c-success); }
+.badge[data-tone='warning'] { --tone: var(--c-warning); }
+.badge[data-tone='danger'] { --tone: var(--c-danger); }
+.badge[data-tone='info'] { --tone: var(--c-info); }

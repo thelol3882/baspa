@@ -1,0 +1,13 @@
+.columns {
+  display: grid;
+  align-items: start;
+  margin: var(--space-2) 0;
+}
+.keep {
+  break-inside: avoid;
+}
+.divider {
+  border: none;
+  border-top: 0.5pt solid var(--c-border);
+  margin: var(--space-3) 0;
+}

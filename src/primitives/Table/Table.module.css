@@ -1,0 +1,61 @@
+.wrap {
+  margin: var(--space-2) 0 var(--space-3);
+}
+.caption {
+  font-family: var(--f-heading);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  color: var(--c-ink-muted);
+  margin-bottom: var(--space-1);
+  /* Keep the caption on the same page as the first rows. */
+  break-after: avoid;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+}
+.table thead {
+  /* Repeats on every page in Chromium. */
+  display: table-header-group;
+}
+.table tr {
+  break-inside: avoid;
+}
+.table th {
+  font-family: var(--f-heading);
+  font-weight: 600;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--c-ink-muted);
+  padding: var(--space-1) var(--space-2);
+  border-bottom: 1.5pt solid var(--c-primary);
+  vertical-align: bottom;
+}
+.table td {
+  padding: calc(var(--space-1) * 1.4) var(--space-2);
+  border-bottom: 0.5pt solid var(--c-border);
+  vertical-align: top;
+}
+.zebra tbody tr:nth-child(even) td {
+  background: var(--c-surface);
+}
+.dense {
+  font-size: var(--fs-xs);
+}
+.dense td {
+  padding: var(--space-1) var(--space-2);
+}
+.num {
+  color: var(--c-ink-muted);
+  text-align: right;
+  padding-right: var(--space-1) !important;
+}
+.summary td {
+  font-weight: 700;
+  background: transparent !important;
+  border-top: 1pt solid var(--c-ink);
+  border-bottom: none;
+}
