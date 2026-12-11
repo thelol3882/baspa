@@ -38,6 +38,29 @@ A preset is one `tokens.ts` file with colors, fonts, type scale, radius and
 page size, plus an optional logo. Components never hard-code a color or a
 font, so switching the preset restyles the whole document.
 
+A preset can also set **block defaults** for the few things that differ from
+project to project, so documents don't repeat them:
+
+```ts
+export default definePreset({
+  tokens,
+  logo,
+  defaults: {
+    citeStyle: 'ieee',                                  // References
+    numberLocale: 'ru-RU',                              // charts, prices, totals: 1 450 000
+    currency: { symbol: '₸', position: 'after' },       // numbers given to Totals and PricingOptions
+    dateStyle: 'numeric',                               // ISO dates in VersionBox, ChangeLog: 11.12.2026
+    stamp: true,                                        // stamp place under every signer
+    chartColors: ['var(--c-primary)', 'var(--c-accent)'],
+  },
+});
+```
+
+A prop passed in the document wins, then the preset's default, then the
+kit's. Layout stays in each document's props. Words the kit prints by itself
+(Date, М.П., Contents, Figure, Recommended and the rest) follow the document's
+language: English, Russian or Kazakh, from `src/refs/labels.ts`.
+
 ## Components
 
 ![The kit's components drawn with the default preset](docs/images/components.svg)
@@ -68,9 +91,9 @@ Longer documents get more:
 | `QrCode` | Vector QR code, clickable in the PDF |
 | `CvHeader`, `CvSection`, `CvEntry`, `CvSkills` | A one-column CV that applicant tracking systems read correctly |
 
-`SignatureBlock` leaves empty lines to sign by hand and, per signer, an
-optional stamp place (М.П., or your own label), as contracts and acts in
-Kazakhstan have.
+`SignatureBlock` leaves empty lines to sign by hand and an optional stamp
+place (М.П. in Russian, М.О. in Kazakh, or your own label), as contracts and
+acts in Kazakhstan have, turned on per signer or for the whole preset.
 
 `blocks-sample` uses nearly all of them in a technical proposal, `cv-sample`
 is a CV, and `academic-sample` cites in APA.

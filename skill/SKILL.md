@@ -52,7 +52,12 @@ npm run new:preset -- <id> --shared    # generic preset worth sharing → preset
 ```
 
 Edit the new preset's `tokens.ts` (typed; `npm run check` catches mistakes) and put
-the logo next to it, imported in `index.ts`. For fonts, install the static
+the logo next to it, imported in `index.ts`. In `index.ts`, set `defaults` for
+what this project always does the same way: `citeStyle` (apa or ieee),
+`numberLocale` and `currency` (Totals and PricingOptions take plain numbers and
+format them), `dateStyle` for ISO dates, `stamp` for signature blocks, and
+`chartColors`. A prop in a document still overrides them, so don't repeat them
+in documents. For fonts, install the static
 `@fontsource/<font>` package and import one CSS file per weight in `index.ts`
 (`@fontsource/onest/400.css`, `500`, `600`, `700`); the token's family is the
 plain name (`'Onest'`). Never use the `@fontsource-variable/*` packages:
@@ -84,7 +89,7 @@ so client data never reaches the repo; only `*-sample` documents are committed.
 | Titled part | `Section` (`newPage` to start on a new page) |
 | Key numbers | `StatGrid` |
 | Data rows | `Table` (header repeats on each page, rows never split; `summary` for totals rows, `rowHeader` when the first column names the row, `dense`, `numbered`) |
-| Money summary | `Totals` |
+| Money summary | `Totals` (pass numbers; the preset formats them as money) |
 | Label/value details | `KeyValue` |
 | Summary at the top | `KeyPoints` (numbered points: bold line, detail under it) |
 | Statuses or process steps | `Flow` (steps joined by arrows, `branches` for side exits) |
@@ -93,7 +98,7 @@ so client data never reaches the repo; only `*-sample` documents are committed.
 | Note or warning | `Callout` with `tone` |
 | Status | `Badge` |
 | Check, cross, dot, arrow marks | `Icon` (drawn as SVG; brand fonts rarely have ✓ ✕ ■ →) |
-| Signatures | `SignatureBlock` (empty lines to sign by hand; `stamp: true` on a signer adds a stamp place marked М.П., or pass your own label such as "М.О."; never paste in a signature image) |
+| Signatures | `SignatureBlock` (empty lines to sign by hand; `stamp: true` on a signer, or `defaults.stamp` in the preset, adds a stamp place labelled in the document's language; `stamp: false` leaves one signer out; never paste in a signature image) |
 | Layout | `Columns`, `KeepTogether`, `PageBreak`, `Landscape`, `Divider`, `Spacer` |
 | Text | `Text` (`lead`, `small`, `muted`), `Mark`, `Code`, `List` (`ordered`, `check` for checklists), `Heading`, `Figure` |
 | Contents | `Toc` (real page numbers; subsections included, `depth={1}` for top level only) |
