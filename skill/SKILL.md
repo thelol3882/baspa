@@ -96,6 +96,21 @@ so client data never reaches the repo; only `*-sample` documents are committed.
 | Signatures | `SignatureBlock` (empty lines to sign by hand) |
 | Layout | `Columns`, `KeepTogether`, `PageBreak`, `Landscape`, `Divider`, `Spacer` |
 | Text | `Text` (`lead`, `small`, `muted`), `Mark`, `Code`, `List` (`ordered`, `check` for checklists), `Heading`, `Figure` |
+| Contents | `Toc` (real page numbers; subsections included, `depth={1}` for top level only) |
+| Numbered figures, tables, listings | Give `Figure`, `Table` or `CodeBlock` an `id`; point to it with `<Ref to="id" />` (`page` adds "p. N") |
+| Footnotes | `<Note>…</Note>` right after the word; notes print at the end of the section |
+| Citations | Wrap the body in `References` (`items` as CSL-JSON, `style` `apa` or `ieee`), cite with `<Cite id="…" />`, end with `<Bibliography />` |
+| Math | `Tex` inline, `Equation` (with `id` for a number) for display |
+| Charts | `BarChart` (grouped, stacked, horizontal), `LineChart`, `DonutChart` |
+| Schedule | `Timeline` (Gantt: groups, progress, milestones, today line) |
+| Architecture or flow diagram | `Diagram` with a JSON spec of nodes, edges and groups |
+| Code | `CodeBlock` (highlighted, line numbers, `highlightLines`) |
+| Priced options | `PricingOptions` (one `recommended`) |
+| Risks | `RiskTable` (register) and `RiskMatrix` (3×3 heat map) |
+| Version and history | `VersionBox`, `ChangeLog` |
+| Terms, roles | `Glossary`, `Raci` |
+| Link for print readers | `QrCode` |
+| CV | `CvHeader`, `CvSection`, `CvEntry`, `CvSkills`; set `pageNumber: false` and keep contacts in the body |
 
 Rules:
 
@@ -108,6 +123,14 @@ Rules:
   `index.ts`.
 - Use the page structure instead of fighting it: let long tables flow, wrap
   things that must stay together in `KeepTogether`, and use `PageBreak` sparingly.
+- Cite only sources you can name exactly, with their real authors, year and
+  DOI or address. Prefer a reference from the user or the source data.
+- Never set the mono font bold or italic: only its regular weight is bundled,
+  and Chromium embeds a faked bold as Type 3. Use `Icon` for arrows and
+  marks, not typed symbols.
+- A CV stays one column with standard section names (Summary, Experience,
+  Projects, Education, Skills), contact details in the body, and no skill bars,
+  photos or icons, so applicant tracking systems read it.
 
 ## 4. Render and check
 
@@ -155,6 +178,7 @@ Then **look at the PDF** (read it, or the PNGs) before handing it over:
 - No heading sits alone at a page bottom; no near-empty or blank pages.
 - Long tables repeat their header; totals and signatures aren't split.
 - Footer and page numbers show on every page but the cover.
+- The contents' page numbers match the pages (the log says how many headings it placed).
 - Text isn't clipped, and numbers line up right-aligned.
 
 Fix and re-render until all pass.
