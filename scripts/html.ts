@@ -4,7 +4,7 @@
  *
  *   npm run html -- --doc report-sample   → out/report-sample.html
  */
-import { copyFileSync, mkdirSync, statSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { build } from 'vite';
 import { outDir, parseArgs, requireDoc, root } from './lib';
@@ -12,6 +12,10 @@ import { outDir, parseArgs, requireDoc, root } from './lib';
 const doc = requireDoc(parseArgs());
 process.env.SINGLEFILE = '1';
 process.env.VITE_DOC = doc;
+// Bundle only this document's preset (see onlyOneDocument in vite.config.ts).
+const meta = readFileSync(path.join(root, 'src', 'documents', doc, 'index.tsx'), 'utf8');
+const preset = /preset:\s*['"]([\w-]+)['"]/.exec(meta)?.[1];
+if (preset) process.env.BASPA_PRESET = preset;
 await build({ root, logLevel: 'warn' });
 mkdirSync(outDir, { recursive: true });
 const out = path.join(outDir, `${doc}.html`);
