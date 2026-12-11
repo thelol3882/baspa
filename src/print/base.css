@@ -1,0 +1,65 @@
+/* Base and print rules shared by every document. Only tokens (CSS vars) here. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* Print exact colors: backgrounds, tinted rows, cover bands. */
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+body {
+  margin: 0;
+  background: var(--c-paper);
+  color: var(--c-ink);
+  font-family: var(--f-body);
+  font-size: var(--fs-base);
+  line-height: var(--lh);
+  font-kerning: normal;
+  font-variant-numeric: tabular-nums;
+  text-rendering: optimizeLegibility;
+  hyphens: auto;
+  orphans: 3;
+  widows: 3;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--f-heading);
+  font-weight: var(--fw-heading);
+  letter-spacing: var(--tracking-heading);
+  line-height: 1.2;
+  margin: 0;
+  /* Never leave a heading alone at the bottom of a page. */
+  break-after: avoid;
+  break-inside: avoid;
+  hyphens: manual;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0 0 var(--space-2);
+  text-wrap: pretty;
+}
+
+img, svg {
+  max-width: 100%;
+}
+
+/* Screen preview: show the document on a grey desk, roughly page-wide.
+   Real pagination only exists in print (the PDF or Chrome's print preview). */
+@media screen {
+  body {
+    background: #e9e9ec;
+  }
+  .doc-root {
+    width: var(--page-width);
+    margin: 24px auto;
+    padding: var(--page-margin-top) var(--page-margin-right) var(--page-margin-bottom) var(--page-margin-left);
+    background: var(--c-paper);
+    box-shadow: 0 2px 24px rgb(0 0 0 / 0.12);
+  }
+}
