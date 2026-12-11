@@ -13,8 +13,8 @@
  *      machines where Playwright's download host is blocked but npm isn't
  * Needs Chrome/Chromium 131+ for page-margin headers and footers.
  *
- * Exit codes: 0 ok, 1 the render broke, 2 no browser could start
- * (fall back to `npm run html`).
+ * Exit codes: 0 ok, 1 the PDF failed a check or the render broke,
+ * 2 no browser could start (fall back to `npm run html`).
  */
 import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdirSync, statSync, readFileSync } from 'node:fs';
@@ -90,6 +90,7 @@ if (major < 131) {
   console.warn(`Warning: Chromium ${browser.version()} is older than 131, so page-margin headers and footers won't print.`);
 }
 
+let failedChecks: string[] = [];
 try {
   const page = await browser.newPage();
   const problems: string[] = [];
@@ -120,6 +121,13 @@ try {
     problems.push(`system font "${family}" drew ${glyphs} glyphs: a preset font is missing characters`);
   }
 
+  // What the PDF must keep: every link and the words on the page.
+  const expected = await page.evaluate(() => {
+    const links = Array.from(document.querySelectorAll('a[href]')).filter((a) => a.getClientRects().length > 0).length;
+    const words = (document.body.innerText.match(/[\p{L}\p{N}]{4,}/gu) ?? []).filter((w) => /\p{L}/u.test(w));
+    return { links, words: [...new Set(words)] };
+  });
+
   await page.pdf({
     path: out,
     preferCSSPageSize: true, // page size and margins come from @page in the preset
@@ -133,6 +141,11 @@ try {
   const pages = (bytes.toString('latin1').match(/\/Type\s*\/Page(?!s)/g) ?? []).length;
   console.log(`Wrote ${path.relative(process.cwd(), out)} (${pages} pages, ${Math.round(statSync(out).size / 1024)} KB)`);
   if (problems.length) console.warn('Check these:\n' + problems.map((p) => `  - ${p}`).join('\n'));
+
+  failedChecks = checkPdf(bytes, expected);
+  if (failedChecks.length) {
+    console.error('The PDF failed its checks (it was still written):\n' + failedChecks.map((p) => `  - ${p}`).join('\n'));
+  }
 
   if (args.png) {
     const hasPoppler = spawnSync('pdftoppm', ['-v']).status === 0;
@@ -149,6 +162,60 @@ try {
   await browser.close();
   await server.close();
 }
+if (failedChecks.length) process.exitCode = 1;
+
+/**
+ * A PDF that looks right can still be a picture: no text to select or copy,
+ * links that don't click. Check the file itself, not the page.
+ */
+function checkPdf(bytes: Buffer, expected: { links: number; words: string[] }): string[] {
+  const failed: string[] = [];
+  const raw = bytes.toString('latin1');
+
+  // Chromium embeds variable fonts (and color emoji) as Type 3 glyph
+  // drawings. Many viewers can't select or copy that text.
+  const type3 = (raw.match(/\/Subtype\s*\/Type3/g) ?? []).length;
+  if (type3) {
+    failed.push(
+      `${type3} fonts are embedded as Type 3 (glyph drawings, not real text): use static @fontsource/<font> packages, not @fontsource-variable, and avoid emoji`,
+    );
+  }
+
+  const annots = (raw.match(/\/Subtype\s*\/Link/g) ?? []).length;
+  if (annots < expected.links) {
+    failed.push(`only ${annots} clickable link areas for ${expected.links} links on the page`);
+  }
+
+  // The text layer: extract it and look for the page's own words.
+  const extracted = spawnSync('pdftotext', ['-enc', 'UTF-8', out, '-'], { encoding: 'utf8' });
+  if (extracted.error || extracted.status !== 0) {
+    console.warn('Skipped the text check: install poppler (pdftotext) to verify that text can be copied.');
+  } else {
+    const text = extracted.stdout.normalize('NFC');
+    const words = expected.words.map((w) => w.normalize('NFC'));
+    if (!text.trim()) {
+      failed.push('no text can be extracted: the PDF is pictures only');
+    } else if (words.length) {
+      const missing = words.filter((w) => !text.includes(w));
+      const share = 1 - missing.length / words.length;
+      if (share < 0.9) {
+        failed.push(
+          `only ${Math.round(share * 100)}% of the page's words copy out of the PDF correctly (e.g. ${missing.slice(0, 5).join(', ')})`,
+        );
+      }
+      const cyrillic = words.filter((w) => /\p{Script=Cyrillic}/u.test(w));
+      const cyrMissing = cyrillic.filter((w) => !text.includes(w));
+      if (cyrillic.length && cyrMissing.length / cyrillic.length > 0.1) {
+        failed.push(`Cyrillic text doesn't copy correctly (e.g. ${cyrMissing.slice(0, 5).join(', ')})`);
+      }
+    }
+  }
+  if (!failed.length) {
+    console.log(`Checked: real text layer, ${annots} link areas for ${expected.links} links, no Type 3 fonts.`);
+  }
+  return failed;
+}
+
 async function systemFontFallbacks(page: Page): Promise<Map<string, number>> {
   const result = new Map<string, number>();
   if (!page.context().browser()?.browserType().name().includes('chromium')) return result;
