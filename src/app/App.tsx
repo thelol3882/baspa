@@ -3,6 +3,7 @@ import type { Preset } from '@/tokens/types';
 import { PresetProvider } from '@/tokens/PresetContext';
 import { tokensToCss } from '@/tokens/toCss';
 import { pageRules } from '@/print/pageRules';
+import { DocRefsProvider } from '@/refs/DocRefs';
 
 export function App({ doc, preset }: { doc: DocumentDef; preset: Preset }) {
   const css = tokensToCss(preset.tokens) + pageRules(preset.tokens, doc.chrome ?? {});
@@ -11,7 +12,9 @@ export function App({ doc, preset }: { doc: DocumentDef; preset: Preset }) {
     <PresetProvider preset={preset}>
       <style>{css}</style>
       <main className="doc-root">
-        <Body />
+        <DocRefsProvider lang={doc.lang}>
+          <Body />
+        </DocRefsProvider>
       </main>
     </PresetProvider>
   );

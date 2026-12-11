@@ -13,6 +13,10 @@
  *      machines where Playwright's download host is blocked but npm isn't
  * Needs Chrome/Chromium 131+ for page-margin headers and footers.
  *
+ * Documents with a table of contents print twice: the first print shows on
+ * which page each heading landed (read from the PDF's link destinations), the
+ * page numbers go back into the page, and the second print is the real one.
+ *
  * Exit codes: 0 ok, 1 the PDF failed a check or the render broke,
  * 2 no browser could start (fall back to `npm run html`).
  */
@@ -128,14 +132,35 @@ try {
     return { links, words: [...new Set(words)] };
   });
 
-  await page.pdf({
-    path: out,
+  const pdfOptions = {
     preferCSSPageSize: true, // page size and margins come from @page in the preset
     printBackground: true,
     displayHeaderFooter: false, // headers/footers come from @page margin boxes instead
     tagged: true, // accessible, selectable structure
     outline: true, // PDF bookmarks from headings
-  });
+  } as const;
+
+  // Chromium can't print target-counter(), so page numbers in the table of
+  // contents come from a first print. Repeat until the numbers stop moving.
+  const needsPages = await page.evaluate(() => !!document.querySelector('[data-needs-pages]'));
+  if (needsPages) {
+    let prev = '';
+    for (let pass = 1; pass <= 4; pass++) {
+      const pages = await headingPages(await page.pdf(pdfOptions));
+      const json = JSON.stringify(pages);
+      if (json === prev) break;
+      prev = json;
+      await page.evaluate(async (p) => {
+        window.__BASPA_PAGES__ = p;
+        window.dispatchEvent(new Event('baspa:pages'));
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      }, pages);
+      if (pass === 4) problems.push('table of contents page numbers did not settle after 4 prints');
+    }
+    console.log(`Page numbers: ${Object.keys(JSON.parse(prev || '{}')).length} headings placed`);
+  }
+
+  await page.pdf({ ...pdfOptions, path: out });
 
   const bytes = readFileSync(out);
   const pages = (bytes.toString('latin1').match(/\/Type\s*\/Page(?!s)/g) ?? []).length;
@@ -163,6 +188,26 @@ try {
   await server.close();
 }
 if (failedChecks.length) process.exitCode = 1;
+
+/**
+ * Page of every internal link target in a printed PDF. Chromium writes each
+ * `<a href="#id">` target as a named destination; pdf.js resolves its page.
+ */
+async function headingPages(pdf: Uint8Array): Promise<Record<string, number>> {
+  const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs');
+  const task = pdfjs.getDocument({ data: new Uint8Array(pdf), verbosity: 0 });
+  const doc = await task.promise;
+  const dests = await doc.getDestinations();
+  const pages: Record<string, number> = {};
+  const entries: Iterable<[string, unknown[] | null]> = dests instanceof Map ? dests.entries() : Object.entries(dests as object);
+  for (const [name, dest] of entries) {
+    const ref = dest?.[0];
+    if (!ref || typeof ref !== 'object') continue;
+    pages[name] = (await doc.getPageIndex(ref as { num: number; gen: number })) + 1;
+  }
+  await task.destroy();
+  return pages;
+}
 
 /**
  * A PDF that looks right can still be a picture: no text to select or copy,

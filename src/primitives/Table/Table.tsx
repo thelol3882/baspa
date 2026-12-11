@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Caption } from '@/refs';
 import s from './Table.module.css';
 
 export interface Column<Row> {
@@ -26,6 +27,8 @@ interface Props<Row> {
   numbered?: boolean;
   /** First column names the row (a stage, a property): bold, marked up as a row header. */
   rowHeader?: boolean;
+  /** Numbers the caption ("Table 2.") and makes it a target for <Ref to="…">. */
+  id?: string;
 }
 
 /**
@@ -42,13 +45,20 @@ export function Table<Row extends Record<string, unknown>>({
   dense = false,
   numbered = false,
   rowHeader = false,
+  id,
 }: Props<Row>) {
   const cell = (row: Row, col: Column<Row>, i: number) =>
     col.render ? col.render(row, i) : (row[col.key] as ReactNode);
 
   return (
-    <div className={s.wrap}>
-      {caption && <div className={s.caption}>{caption}</div>}
+    <div className={s.wrap} id={id}>
+      {(caption || id) && (
+        <div className={s.caption}>
+          <Caption kind="table" id={id}>
+            {caption}
+          </Caption>
+        </div>
+      )}
       <table className={[s.table, zebra && s.zebra, dense && s.dense].filter(Boolean).join(' ')}>
         <colgroup>
           {numbered && <col style={{ width: '7mm' }} />}

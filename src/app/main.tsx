@@ -2,18 +2,28 @@ import { createRoot } from 'react-dom/client';
 import '@/print/base.css';
 import { App, Index } from './App';
 import { documentSlugs, loadDocument, loadPreset } from '@/documents/registry';
+import { allSettled, hasPending } from './pending';
 
 const params = new URLSearchParams(location.search);
 // ?doc= in the URL, or the DOC baked in at build time for single-file HTML.
 const slug = params.get('doc') ?? (import.meta.env.VITE_DOC as string | undefined) ?? '';
 const root = createRoot(document.getElementById('root')!);
 
+const frames = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+
 async function waitForAssets() {
-  await document.fonts.ready;
-  const images = Array.from(document.images);
-  await Promise.all(images.map((img) => (img.complete ? Promise.resolve() : img.decode().catch(() => undefined))));
-  // Two frames so layout settles after the last font swap.
-  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  // Highlighting, diagram layout and numbering can each trigger another
+  // render, which can load another font or image: repeat until all is quiet.
+  for (let round = 0; round < 10; round++) {
+    await frames();
+    await allSettled();
+    await document.fonts.ready;
+    const images = Array.from(document.images);
+    await Promise.all(images.map((img) => (img.complete ? Promise.resolve() : img.decode().catch(() => undefined))));
+    // Two frames so layout settles after the last font swap and re-render.
+    await frames();
+    if (!hasPending() && document.fonts.status === 'loaded') break;
+  }
 }
 
 async function boot() {
