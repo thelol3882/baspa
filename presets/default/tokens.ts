@@ -19,9 +19,9 @@ export const tokens = {
     info: '#2563EB',
   },
   font: {
-    heading: "'Inter Variable', sans-serif",
-    body: "'Inter Variable', sans-serif",
-    mono: "'JetBrains Mono Variable', monospace",
+    heading: "'Inter', sans-serif",
+    body: "'Inter', sans-serif",
+    mono: "'JetBrains Mono', monospace",
     headingWeight: 700,
     headingTracking: '-0.015em',
   },
