@@ -90,11 +90,11 @@ export function Body() {
         <Table caption="Таблица 2. Счета за ноябрь" columns={paymentColumns} rows={paymentRows} />
         <Totals
           lines={[
-            ['Абонементы и пакеты', tenge(6_268_000)],
-            ['Развозка', tenge(555_000)],
-            ['Индивидуальные', tenge(360_000)],
+            ['Абонементы и пакеты', 6_268_000],
+            ['Развозка', 555_000],
+            ['Индивидуальные', 360_000],
           ]}
-          total={['Итого', tenge(total)]}
+          total={['Итого', total]}
         />
         <Text variant="small">Суммы в тенге, без учёта перерасчётов, проведённых после 30 ноября.</Text>
       </Section>
@@ -113,8 +113,8 @@ export function Body() {
         </Text>
         <SignatureBlock
           signers={[
-            { role: 'Подготовил', name: 'Администратор' },
-            { role: 'Согласовано', name: 'Директор академии', stamp: true },
+            { role: 'Подготовил', name: 'Администратор', stamp: false },
+            { role: 'Согласовано', name: 'Директор академии' },
           ]}
         />
       </Section>

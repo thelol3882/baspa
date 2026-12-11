@@ -41,7 +41,7 @@ export function Body() {
       />
       <VersionBox
         version="1.2"
-        date="11 Dec 2026"
+        date="2026-12-11"
         status="For review"
         statusTone="warning"
         fields={[

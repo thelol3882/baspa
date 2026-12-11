@@ -126,9 +126,9 @@ export const risks: Risk[] = [
 ];
 
 export const versions: Version[] = [
-  { version: '1.2', date: '11 Dec 2026', author: 'Project lead', changes: 'Pricing options and risk register added.' },
-  { version: '1.1', date: '4 Dec 2026', author: 'Project lead', changes: 'Architecture updated after the workshop.' },
-  { version: '1.0', date: '27 Nov 2026', author: 'Project lead', changes: 'First version.' },
+  { version: '1.2', date: '2026-12-11', author: 'Project lead', changes: 'Pricing options and risk register added.' },
+  { version: '1.1', date: '2026-12-04', author: 'Project lead', changes: 'Architecture updated after the workshop.' },
+  { version: '1.0', date: '2026-11-27', author: 'Project lead', changes: 'First version.' },
 ];
 
 export const goCode = `
