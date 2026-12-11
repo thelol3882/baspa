@@ -2,16 +2,48 @@
 
 *Баспа* is Kazakh for print, and for a printing house.
 
-Branded, print-ready PDFs from React. Every component reads only design
-tokens, and each brand or context (a client, a university, a personal brand)
-is one saved **preset**, so documents stop looking default. Comes with a
-Claude skill that picks the preset, writes the document and checks the PDF.
+baspa makes branded, print-ready PDFs from React. Every component reads only
+design tokens, and each brand or context (a client, a university, a personal
+brand) is one saved **preset**, so documents stop looking default. It comes
+with a Claude skill that picks the preset, writes the document and checks the
+PDF.
+
+![How baspa works: tokens become CSS variables, React renders the document, Chromium prints it](docs/images/flow.svg)
 
 ```bash
 npm install
 npx playwright install chromium --only-shell   # or use your Chrome: PDF_CHANNEL=chrome
 npm run render -- --doc report-sample --png    # → out/report-sample.pdf
 ```
+
+## What a document looks like
+
+![Three pages of the report sample: a full-bleed cover, a page of blocks and a long table](docs/images/pages.svg)
+
+The cover is its own page type without margins or footer. Long tables repeat
+their header row on every page, and rows, callouts, stat cards, totals and
+signatures never split between pages. Page numbers and the footer come from
+the preset.
+
+## One document, two presets
+
+![The same page printed with the default preset and the demo-academy preset; only tokens.ts differs](docs/images/presets.svg)
+
+A preset is one `tokens.ts` file with colors, fonts, type scale, radius and
+page size, plus an optional logo. Components never hard-code a color or a
+font, so switching the preset restyles the whole document.
+
+## Components
+
+![The kit's components drawn with the default preset](docs/images/components.svg)
+
+Primitives (`Table`, `Callout`, `Badge`, `KeyValue`, `List`, `Code`, `Columns`,
+`PageBreak`, `Landscape`, `Figure`) and bigger blocks (`Cover`, `DocHeader`,
+`Section`, `StatGrid`, `Totals`, `SignatureBlock`) are enough for reports,
+invoices, letters and course papers.
+
+The pictures above are drawn from the components and the sample's data, not
+screenshots of a print.
 
 ## How it works
 
@@ -23,8 +55,8 @@ media, which Chromium supports natively:
   `counter(page)` / `counter(pages)` live in page-margin boxes (Chrome 131+).
 - Named pages: the cover is full-bleed with no footer, `<Landscape>` turns
   pages sideways for wide tables.
-- Tables repeat their header row on every page; rows, callouts, stat cards,
-  totals and signatures never split; headings never sit alone at a page bottom.
+- Headings never sit alone at the bottom of a page, and `thead` repeats
+  natively.
 - Fonts are bundled from npm (`@fontsource`), so the output is identical on
   every machine, Cyrillic and Kazakh included. The render step reports any
   character that fell back to a system font.
