@@ -4,3 +4,7 @@ export { Section } from './Section/Section';
 export { StatGrid, type Stat } from './StatGrid/StatGrid';
 export { SignatureBlock, type Signer } from './SignatureBlock/SignatureBlock';
 export { Totals } from './Totals/Totals';
+export { Flow, type FlowStep, type FlowBranch } from './Flow/Flow';
+export { Sources, type Source } from './Sources/Sources';
+export { Compare, type ComparePanel } from './Compare/Compare';
+export { KeyPoints, type KeyPoint } from './KeyPoints/KeyPoints';
