@@ -1,0 +1,95 @@
+.figure {
+  margin: var(--space-3) 0;
+  break-inside: avoid;
+}
+.host {
+  position: relative;
+  margin: 0 auto;
+}
+.svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  overflow: visible;
+}
+.label {
+  font-family: var(--f-body);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  fill: var(--c-ink);
+}
+.sub {
+  font-family: var(--f-body);
+  font-size: var(--fs-xs);
+  fill: var(--c-ink-muted);
+}
+.groupLabel {
+  font-family: var(--f-body);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  fill: var(--c-primary);
+}
+.edgeLabel {
+  font-family: var(--f-body);
+  font-size: var(--fs-xs);
+  fill: var(--c-ink-muted);
+}
+.node rect {
+  fill: var(--c-paper);
+  stroke: var(--c-ink-muted);
+  stroke-width: 1;
+  rx: var(--radius);
+}
+.node[data-kind='brand'] rect {
+  fill: var(--c-primary);
+  stroke: var(--c-primary);
+}
+.node[data-kind='brand'] .label,
+.node[data-kind='brand'] .sub {
+  fill: var(--c-on-primary);
+}
+.node[data-kind='store'] rect {
+  fill: var(--c-surface);
+  rx: 0;
+}
+.storeLine {
+  fill: none;
+  stroke: var(--c-ink-muted);
+  stroke-width: 1;
+}
+.node[data-kind='external'] rect {
+  stroke-dasharray: 4 3;
+}
+.node[data-kind='muted'] rect {
+  fill: var(--c-surface);
+  stroke: var(--c-border);
+}
+.node[data-kind='muted'] .label {
+  fill: var(--c-ink-muted);
+}
+.group {
+  fill: var(--c-surface);
+  stroke: var(--c-border);
+  stroke-width: 1;
+  rx: var(--radius);
+}
+.edge {
+  fill: none;
+  stroke: var(--c-ink-muted);
+  stroke-width: 1.1;
+}
+.edge[data-dashed] {
+  stroke-dasharray: 4 3;
+}
+.arrowHead {
+  fill: var(--c-ink-muted);
+}
+.caption {
+  font-size: var(--fs-sm);
+  color: var(--c-ink-muted);
+  margin-top: var(--space-2);
+  text-align: center;
+}

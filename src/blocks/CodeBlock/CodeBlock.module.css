@@ -1,0 +1,84 @@
+.wrap {
+  margin: var(--space-3) 0;
+  /* Short listings stay whole; long ones split between lines, never inside one. */
+  break-inside: auto;
+  /* Shiki's CSS-variables theme, mapped onto the preset's colors. */
+  --shiki-foreground: var(--c-ink);
+  --shiki-background: var(--c-surface);
+  --shiki-token-keyword: var(--c-primary);
+  --shiki-token-constant: var(--c-info);
+  --shiki-token-string: var(--c-success);
+  --shiki-token-string-expression: var(--c-success);
+  --shiki-token-comment: var(--c-ink-muted);
+  --shiki-token-function: var(--c-info);
+  --shiki-token-parameter: var(--c-ink);
+  --shiki-token-punctuation: var(--c-ink-muted);
+  --shiki-token-link: var(--c-info);
+  --shiki-token-inserted: var(--c-success);
+  --shiki-token-deleted: var(--c-danger);
+}
+.wrap[data-keep] {
+  break-inside: avoid;
+}
+.title {
+  font-family: var(--f-mono);
+  font-size: var(--fs-xs);
+  color: var(--c-ink-muted);
+  background: var(--c-surface);
+  border: 0.75pt solid var(--c-border);
+  border-bottom: none;
+  border-radius: var(--radius) var(--radius) 0 0;
+  padding: var(--space-1) var(--space-3);
+  break-after: avoid;
+}
+.pre {
+  margin: 0;
+  font-family: var(--f-mono);
+  font-size: var(--fs-xs);
+  line-height: 1.55;
+  color: var(--shiki-foreground);
+  background: var(--shiki-background);
+  border: 0.75pt solid var(--c-border);
+  border-radius: var(--radius);
+  padding: var(--space-2) 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  hyphens: none;
+  tab-size: 4;
+  orphans: 3;
+  widows: 3;
+}
+.title + .pre {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+.pre code {
+  font: inherit;
+}
+.line {
+  display: flex;
+  break-inside: avoid;
+  padding: 0 var(--space-3);
+}
+.line[data-marked] {
+  background: color-mix(in srgb, var(--c-accent) 16%, transparent);
+  box-shadow: inset 2pt 0 0 var(--c-accent);
+}
+.no {
+  flex: none;
+  width: 3ch;
+  margin-right: var(--space-2);
+  text-align: right;
+  color: var(--c-ink-muted);
+  opacity: 0.7;
+  user-select: none;
+}
+.text {
+  flex: 1;
+  min-width: 0;
+}
+.caption {
+  font-size: var(--fs-sm);
+  color: var(--c-ink-muted);
+  margin-top: var(--space-2);
+}

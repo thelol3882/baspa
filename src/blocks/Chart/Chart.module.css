@@ -1,0 +1,109 @@
+/* Charts are inline SVG: vector shapes and real <text>, so the numbers stay
+   selectable and sharp in the PDF. Colors and type come only from tokens. */
+.frame {
+  margin: var(--space-3) 0;
+  break-inside: avoid;
+}
+.title {
+  font-family: var(--f-heading);
+  font-weight: 600;
+  font-size: var(--fs-base);
+  margin-bottom: var(--space-2);
+  break-after: avoid;
+}
+.plot {
+  width: 100%;
+}
+.plot svg {
+  display: block;
+  overflow: visible;
+}
+.axis {
+  font-family: var(--f-body);
+  font-size: var(--fs-xs);
+  fill: var(--c-ink-muted);
+}
+.value {
+  font-family: var(--f-body);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  fill: var(--c-ink);
+}
+.grid {
+  stroke: var(--c-border);
+  stroke-width: 0.75;
+}
+.baseline {
+  stroke: var(--c-ink-muted);
+  stroke-width: 1;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  list-style: none;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  font-size: var(--fs-xs);
+  color: var(--c-ink-muted);
+}
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.swatch {
+  width: 8pt;
+  height: 8pt;
+  border-radius: 2pt;
+  flex: none;
+}
+.caption {
+  font-size: var(--fs-sm);
+  color: var(--c-ink-muted);
+  margin-top: var(--space-2);
+}
+
+/* Donut: chart on the left, a small table of values on the right. */
+.donut {
+  display: grid;
+  grid-template-columns: auto minmax(55%, 1fr);
+  gap: var(--space-4);
+  align-items: center;
+}
+.donutTotal {
+  font-family: var(--f-heading);
+  font-weight: var(--fw-heading);
+  font-size: var(--fs-base);
+  fill: var(--c-ink);
+}
+.donutTotalLabel {
+  font-family: var(--f-body);
+  font-size: var(--fs-xs);
+  fill: var(--c-ink-muted);
+}
+.donutTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+}
+.donutTable td {
+  padding: var(--space-1) var(--space-2);
+  border-bottom: 0.5pt solid var(--c-border);
+}
+.donutTable td:first-child {
+  padding-left: 0;
+}
+.donutTable td.num {
+  text-align: right;
+  white-space: nowrap;
+}
+.donutTable td.muted {
+  color: var(--c-ink-muted);
+}
+.donutName {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
