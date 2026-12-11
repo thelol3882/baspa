@@ -1,0 +1,37 @@
+.box {
+  border: 0.75pt solid var(--c-border);
+  border-left: 2.5pt solid var(--c-primary);
+  border-radius: var(--radius);
+  padding: var(--space-2) var(--space-3);
+  margin: var(--space-3) 0;
+  break-inside: avoid;
+  font-size: var(--fs-sm);
+}
+.title {
+  font-family: var(--f-heading);
+  font-weight: 600;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c-primary);
+  margin-bottom: var(--space-1);
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(32mm, 1fr));
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+}
+.fields dt {
+  font-size: var(--fs-xs);
+  color: var(--c-ink-muted);
+}
+.fields dd {
+  margin: 0;
+  font-weight: 600;
+}
+.fields dd.version {
+  font-family: var(--f-mono);
+  /* Mono is bundled at 400 only; a synthetic bold would embed as Type 3. */
+  font-weight: 400;
+}

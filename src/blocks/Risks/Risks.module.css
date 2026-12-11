@@ -1,0 +1,89 @@
+.level {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  white-space: nowrap;
+}
+.pips {
+  display: inline-flex;
+  gap: 1.5pt;
+}
+.pips span {
+  width: 4pt;
+  height: 8pt;
+  border-radius: 1pt;
+  background: var(--c-border);
+}
+.pips span[data-on] {
+  background: var(--c-ink-muted);
+}
+.score {
+  --tone: var(--c-ink-muted);
+  display: inline-block;
+  min-width: 2.2em;
+  font-weight: 700;
+  font-size: var(--fs-xs);
+  border-radius: 999px;
+  color: color-mix(in srgb, var(--tone) 85%, black);
+  background: color-mix(in srgb, var(--tone) 16%, var(--c-paper));
+}
+
+.matrix {
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-rows: auto auto;
+  gap: var(--space-1);
+  width: max-content;
+  margin: var(--space-3) 0;
+  break-inside: avoid;
+  font-size: var(--fs-xs);
+}
+.axisY {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  color: var(--c-ink-muted);
+  text-align: center;
+  font-weight: 600;
+}
+.axisX {
+  grid-column: 2;
+  text-align: center;
+  color: var(--c-ink-muted);
+  font-weight: 600;
+  padding-left: 18mm;
+}
+.grid {
+  display: grid;
+  gap: 2pt;
+}
+.mrow {
+  display: grid;
+  grid-template-columns: 18mm repeat(3, 15mm);
+  gap: 2pt;
+}
+.rowLabel {
+  align-self: center;
+  text-align: right;
+  padding-right: var(--space-1);
+  color: var(--c-ink-muted);
+}
+.colLabel {
+  text-align: center;
+  color: var(--c-ink-muted);
+}
+.cell {
+  --tone: var(--c-ink-muted);
+  height: 11mm;
+  display: grid;
+  place-items: center;
+  border-radius: calc(var(--radius) * 0.6);
+  font-family: var(--f-heading);
+  font-weight: 700;
+  font-size: var(--fs-lg);
+  color: color-mix(in srgb, var(--tone) 80%, black);
+  background: color-mix(in srgb, var(--tone) 18%, var(--c-paper));
+}
+
+.score[data-tone='danger'], .cell[data-tone='danger'] { --tone: var(--c-danger); }
+.score[data-tone='warning'], .cell[data-tone='warning'] { --tone: var(--c-warning); }
+.score[data-tone='success'], .cell[data-tone='success'] { --tone: var(--c-success); }

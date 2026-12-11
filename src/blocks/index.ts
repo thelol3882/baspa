@@ -18,3 +18,8 @@ export { CodeBlock } from './CodeBlock/CodeBlock';
 export { Note, NotesArea } from './Notes/Notes';
 export { References, Cite, Bibliography } from './References/References';
 export type { CslItem, CiteStyle } from './References/citeproc';
+export { PricingOptions, type PricingOption } from './PricingOptions/PricingOptions';
+export { RiskTable, RiskMatrix, riskScore, type Risk } from './Risks/Risks';
+export { VersionBox, ChangeLog, type Version } from './DocControl/DocControl';
+export { Glossary } from './Glossary/Glossary';
+export { Raci } from './Raci/Raci';

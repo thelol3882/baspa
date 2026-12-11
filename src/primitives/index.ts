@@ -10,3 +10,4 @@ export { PageBreak, Landscape } from './Break/Break';
 export { Figure } from './Figure/Figure';
 export { Icon, type IconName } from './Icon/Icon';
 export { Tex, Equation } from './Math/Math';
+export { QrCode } from './QrCode/QrCode';

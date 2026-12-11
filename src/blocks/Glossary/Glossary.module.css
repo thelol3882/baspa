@@ -1,0 +1,19 @@
+.list {
+  margin: var(--space-2) 0 var(--space-3);
+  font-size: var(--fs-sm);
+}
+.row {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  gap: var(--space-3);
+  padding: var(--space-1) 0;
+  border-bottom: 0.5pt solid var(--c-border);
+  break-inside: avoid;
+}
+.row dt {
+  font-family: var(--f-heading);
+  font-weight: 600;
+}
+.row dd {
+  margin: 0;
+}

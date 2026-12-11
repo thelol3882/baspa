@@ -1,0 +1,22 @@
+.wrap {
+  display: inline-block;
+  margin: 0;
+  break-inside: avoid;
+  vertical-align: top;
+}
+.svg {
+  display: block;
+}
+.bg {
+  fill: var(--c-paper);
+}
+.fg {
+  fill: var(--c-ink);
+}
+.label {
+  font-size: var(--fs-xs);
+  color: var(--c-ink-muted);
+  text-align: center;
+  margin-top: var(--space-1);
+  overflow-wrap: anywhere;
+}
