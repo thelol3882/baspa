@@ -59,3 +59,22 @@
   border-top: 1pt solid var(--c-ink);
   border-bottom: none;
 }
+
+/* rowHeader: the first column names the row. */
+.table tbody th.rowHead {
+  font-family: var(--f-heading);
+  font-weight: 600;
+  font-size: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--c-ink);
+  padding: calc(var(--space-1) * 1.4) var(--space-2);
+  border-bottom: 0.5pt solid var(--c-border);
+  vertical-align: top;
+}
+.dense tbody th.rowHead {
+  padding: var(--space-1) var(--space-2);
+}
+.zebra tbody tr:nth-child(even) th.rowHead {
+  background: var(--c-surface);
+}

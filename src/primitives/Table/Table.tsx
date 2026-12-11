@@ -24,6 +24,8 @@ interface Props<Row> {
   dense?: boolean;
   /** Show 1, 2, 3 in a leading column. */
   numbered?: boolean;
+  /** First column names the row (a stage, a property): bold, marked up as a row header. */
+  rowHeader?: boolean;
 }
 
 /**
@@ -39,6 +41,7 @@ export function Table<Row extends Record<string, unknown>>({
   zebra = true,
   dense = false,
   numbered = false,
+  rowHeader = false,
 }: Props<Row>) {
   const cell = (row: Row, col: Column<Row>, i: number) =>
     col.render ? col.render(row, i) : (row[col.key] as ReactNode);
@@ -67,11 +70,19 @@ export function Table<Row extends Record<string, unknown>>({
           {rows.map((row, i) => (
             <tr key={i}>
               {numbered && <td className={s.num}>{i + 1}</td>}
-              {columns.map((c) => (
-                <td key={c.key} style={{ textAlign: c.align ?? 'left' }}>
-                  {cell(row, c, i)}
-                </td>
-              ))}
+              {columns.map((c, ci) => {
+                const Cell = rowHeader && ci === 0 ? 'th' : 'td';
+                return (
+                  <Cell
+                    key={c.key}
+                    scope={Cell === 'th' ? 'row' : undefined}
+                    className={Cell === 'th' ? s.rowHead : undefined}
+                    style={{ textAlign: c.align ?? 'left' }}
+                  >
+                    {cell(row, c, i)}
+                  </Cell>
+                );
+              })}
             </tr>
           ))}
           {summary?.map((row, i) => (
