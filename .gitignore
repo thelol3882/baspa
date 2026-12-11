@@ -1,0 +1,12 @@
+node_modules/
+dist/
+out/
+.DS_Store
+
+# Client presets (brand, logo) stay local too.
+presets-local/
+
+# Real documents often hold client or personal data: keep them local.
+# Only the *-sample documents are committed.
+src/documents/*/
+!src/documents/*-sample/
