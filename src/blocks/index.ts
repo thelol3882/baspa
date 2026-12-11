@@ -23,3 +23,4 @@ export { RiskTable, RiskMatrix, riskScore, type Risk } from './Risks/Risks';
 export { VersionBox, ChangeLog, type Version } from './DocControl/DocControl';
 export { Glossary } from './Glossary/Glossary';
 export { Raci } from './Raci/Raci';
+export { CvHeader, CvSection, CvEntry, CvSkills, type Contact } from './Cv/Cv';
