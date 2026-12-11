@@ -1,0 +1,21 @@
+.inline :global(.katex) {
+  font-size: 1.08em;
+}
+.display {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  margin: var(--space-3) 0;
+  break-inside: avoid;
+}
+.body :global(.katex-display) {
+  margin: 0;
+}
+.body :global(.katex) {
+  font-size: 1.15em;
+}
+.no {
+  color: var(--c-ink-muted);
+  font-variant-numeric: tabular-nums;
+  padding-left: var(--space-3);
+}

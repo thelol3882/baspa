@@ -1,0 +1,44 @@
+.area:has(.list:empty) {
+  display: none;
+}
+.area {
+  margin-top: var(--space-3);
+  padding-top: var(--space-2);
+  border-top: 0.75pt solid var(--c-border);
+}
+.title {
+  font-family: var(--f-heading);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  margin-bottom: var(--space-1);
+}
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: var(--fs-xs);
+  color: var(--c-ink-muted);
+}
+.note {
+  display: flex;
+  gap: var(--space-1);
+  break-inside: avoid;
+  margin-bottom: 2pt;
+}
+.back {
+  flex: none;
+  min-width: 2.2ch;
+  color: var(--c-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+.marker {
+  font-size: 0.7em;
+  line-height: 0;
+  margin-left: 0.5pt;
+}
+.marker a {
+  color: var(--c-primary);
+  font-weight: 600;
+  text-decoration: none;
+}

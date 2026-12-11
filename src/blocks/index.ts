@@ -15,3 +15,6 @@ export { LineChart } from './Chart/LineChart';
 export { DonutChart, type Slice } from './Chart/DonutChart';
 export { Diagram, type DiagramSpec, type DiagramNode, type DiagramEdge } from './Diagram/Diagram';
 export { CodeBlock } from './CodeBlock/CodeBlock';
+export { Note, NotesArea } from './Notes/Notes';
+export { References, Cite, Bibliography } from './References/References';
+export type { CslItem, CiteStyle } from './References/citeproc';

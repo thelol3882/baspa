@@ -10,3 +10,8 @@ interface Window {
   __PDF_READY__?: boolean;
   __PDF_META__?: { title: string; pages?: number };
 }
+
+declare module '*.csl?raw' {
+  const xml: string;
+  export default xml;
+}
