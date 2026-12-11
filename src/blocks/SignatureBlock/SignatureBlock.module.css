@@ -1,0 +1,22 @@
+.block {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-5) var(--space-5);
+  margin-top: var(--space-5);
+  break-inside: avoid;
+}
+.role {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  margin-bottom: 14mm;
+}
+.line {
+  border-bottom: 0.75pt solid var(--c-ink);
+}
+.under {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--fs-xs);
+  color: var(--c-ink-muted);
+  margin-top: var(--space-1);
+}

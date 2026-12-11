@@ -1,0 +1,6 @@
+.section {
+  margin-bottom: var(--space-4);
+}
+.section[data-new-page] {
+  break-before: page;
+}

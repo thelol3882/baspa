@@ -1,0 +1,97 @@
+.cover {
+  page: cover;
+  break-after: page;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  /* Exact page height (a hair less, so rounding never spills a blank page). */
+  height: calc(var(--page-height) - 0.5mm);
+  overflow: hidden;
+  background: var(--c-paper);
+}
+.top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 22mm 20mm 0;
+}
+.logo {
+  height: 22mm;
+  width: auto;
+  object-fit: contain;
+}
+.logo[data-shape='wide'] {
+  height: 12mm;
+}
+.brandName {
+  font-family: var(--f-heading);
+  font-weight: var(--fw-heading);
+  font-size: var(--fs-lg);
+  letter-spacing: var(--tracking-heading);
+}
+.tagline {
+  font-size: var(--fs-sm);
+  color: var(--c-ink-muted);
+}
+.middle {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 20mm;
+}
+.kicker {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-primary);
+  border-top: 2pt solid var(--c-primary);
+  padding-top: var(--space-1);
+  margin-bottom: var(--space-3);
+}
+.title {
+  font-size: var(--fs-display);
+  line-height: 1.05;
+  max-width: 150mm;
+}
+.subtitle {
+  font-size: var(--fs-xl);
+  line-height: 1.35;
+  color: var(--c-ink-muted);
+  margin-top: var(--space-3);
+  max-width: 140mm;
+}
+.band {
+  background: var(--c-primary);
+  color: var(--c-on-primary);
+  padding: 14mm 20mm 18mm;
+  /* A diagonal accent line over the band, drawn in the accent color. */
+  background-image: linear-gradient(100deg, transparent 0 62%, color-mix(in srgb, var(--c-accent) 35%, transparent) 62% 63.2%, transparent 63.2%);
+}
+.meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(40mm, 1fr));
+  gap: var(--space-3) var(--space-4);
+  margin: 0;
+}
+.meta dt {
+  font-size: var(--fs-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+.meta dd {
+  margin: 2pt 0 0;
+  font-weight: 600;
+  font-size: var(--fs-base);
+}
+
+@media screen {
+  .cover {
+    /* Bleed past the preview padding so the screen preview matches print. */
+    margin: calc(-1 * var(--page-margin-top)) calc(-1 * var(--page-margin-right)) var(--page-margin-top) calc(-1 * var(--page-margin-left));
+  }
+}

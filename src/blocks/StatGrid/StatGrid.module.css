@@ -1,0 +1,35 @@
+.grid {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-3) 0;
+  break-inside: avoid;
+}
+.card {
+  --tone: var(--c-ink);
+  background: var(--c-surface);
+  border-radius: var(--radius);
+  padding: var(--space-2) var(--space-3);
+  border-top: 2.5pt solid var(--tone);
+}
+.card[data-tone='brand'] { --tone: var(--c-primary); }
+.card[data-tone='success'] { --tone: var(--c-success); }
+.card[data-tone='warning'] { --tone: var(--c-warning); }
+.card[data-tone='danger'] { --tone: var(--c-danger); }
+.label {
+  font-size: var(--fs-xs);
+  color: var(--c-ink-muted);
+  letter-spacing: 0.02em;
+}
+.value {
+  font-family: var(--f-heading);
+  font-weight: var(--fw-heading);
+  font-size: var(--fs-2xl);
+  line-height: 1.15;
+  margin-top: var(--space-1);
+  font-variant-numeric: tabular-nums;
+}
+.note {
+  font-size: var(--fs-xs);
+  color: var(--c-ink-muted);
+  margin-top: 2pt;
+}
