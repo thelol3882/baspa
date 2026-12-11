@@ -63,11 +63,43 @@ export interface Tokens {
   };
 }
 
+/**
+ * How blocks behave for this brand or context, for the few settings that
+ * really differ between projects. A prop passed in the document wins, then
+ * these, then the kit's own default. Layout stays in each document's props.
+ */
+export interface BlockDefaults {
+  /** Citation style for <References>. Kit default: 'apa'. */
+  citeStyle?: 'apa' | 'ieee';
+  /**
+   * Locale for grouping numbers in charts, prices and totals, e.g. 'ru-RU'
+   * prints 1 450 000,5. Kit default: the document's language.
+   */
+  numberLocale?: string;
+  /** Currency for numbers given as money (prices, totals). Kit default: none, plain numbers. */
+  currency?: { symbol: string; position?: 'before' | 'after'; decimals?: number };
+  /**
+   * How ISO dates ("2026-12-11") print in VersionBox and ChangeLog:
+   * 'long' 11 December 2026, 'medium' 11 Dec 2026, 'numeric' 11.12.2026.
+   * Kit default: 'medium'. Dates given as other text print as given.
+   */
+  dateStyle?: 'long' | 'medium' | 'numeric';
+  /**
+   * Stamp place under every signer in SignatureBlock. true uses the
+   * language's label (М.П., М.О.); a string sets the label. Kit default: off.
+   */
+  stamp?: boolean | string;
+  /** Chart series colors, in order. CSS colors or token variables. Kit default: primary, accent, info, success, warning, danger, muted. */
+  chartColors?: string[];
+}
+
 /** What a preset module (presets/<id>/index.ts) exports by default. */
 export interface Preset {
   tokens: Tokens;
   /** URL of the logo, imported in the preset module so Vite bundles it. */
   logo?: string;
+  /** Optional per-project behaviour of blocks; see BlockDefaults. */
+  defaults?: BlockDefaults;
 }
 
 export const definePreset = (preset: Preset): Preset => preset;

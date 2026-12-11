@@ -1,11 +1,13 @@
 import type { ReactNode } from 'react';
 import { Icon } from '@/primitives/Icon/Icon';
+import { useDocRefs } from '@/refs';
+import { useFormat } from '@/tokens/defaults';
 import s from './PricingOptions.module.css';
 
 export interface PricingOption {
   name: ReactNode;
-  /** Formatted price, e.g. "1 450 000 ₸". Never computed here. */
-  price: ReactNode;
+  /** A number is printed in the preset's money format; text is printed as given. */
+  price: number | ReactNode;
   /** Small text after the price: "one-off", "per month", "+ VAT". */
   period?: ReactNode;
   /** One line on who this option is for. */
@@ -25,15 +27,17 @@ export interface PricingOption {
  * price, what's in and out, and a few facts. Always printed on one page.
  */
 export function PricingOptions({ options, note }: { options: PricingOption[]; note?: ReactNode }) {
+  const { labels } = useDocRefs();
+  const fmt = useFormat();
   return (
     <div className={s.wrap}>
       <div className={s.grid} style={{ gridTemplateColumns: `repeat(${options.length}, 1fr)` }}>
         {options.map((o, i) => (
           <div key={i} className={s.card} data-recommended={o.recommended || undefined}>
-            <div className={s.badgeRow}>{o.recommended && <span className={s.badge}>{o.badge ?? 'Recommended'}</span>}</div>
+            <div className={s.badgeRow}>{o.recommended && <span className={s.badge}>{o.badge ?? labels.recommended}</span>}</div>
             <div className={s.name}>{o.name}</div>
             <div className={s.price}>
-              <span className={s.amount}>{o.price}</span>
+              <span className={s.amount}>{typeof o.price === 'number' ? fmt.money(o.price) : o.price}</span>
               {o.period && <span className={s.period}>{o.period}</span>}
             </div>
             {o.summary && <div className={s.summary}>{o.summary}</div>}

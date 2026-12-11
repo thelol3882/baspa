@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Caption } from '@/refs';
-import { seriesColor } from '@/primitives/Chart/useWidth';
+import { useSeriesColors } from '@/tokens/defaults';
 import s from './Chart.module.css';
 
 export interface ChartFrameProps {
@@ -19,6 +19,7 @@ export function ChartFrame({
   legend,
   children,
 }: ChartFrameProps & { legend?: string[]; children: ReactNode }) {
+  const seriesColor = useSeriesColors();
   return (
     <figure className={s.frame} id={id}>
       {title && <div className={s.title}>{title}</div>}

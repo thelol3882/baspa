@@ -1,6 +1,7 @@
 import { scaleLinear, scalePoint } from 'd3-scale';
 import { line as d3line } from 'd3-shape';
-import { cssPx, seriesColor, useWidth } from '@/primitives/Chart/useWidth';
+import { cssPx, useWidth } from '@/primitives/Chart/useWidth';
+import { useFormat, useSeriesColors } from '@/tokens/defaults';
 import { ChartFrame, type ChartFrameProps } from './ChartFrame';
 import type { Series } from './BarChart';
 import s from './Chart.module.css';
@@ -23,13 +24,16 @@ const fmtDefault = (n: number) => n.toLocaleString('en-US').replace(/,/g, ' ')
 export function LineChart({
   categories,
   series,
-  format = fmtDefault,
+  format: formatProp,
   zero = true,
   endLabels = true,
   heightPt = 170,
   ...frame
 }: Props) {
   const [ref, width] = useWidth<HTMLDivElement>();
+  const seriesColor = useSeriesColors();
+  const fmt = useFormat();
+  const format = formatProp ?? ((n: number) => fmt.number(n));
   const pt = cssPx(ref.current, '1pt', 1.333);
   const fs = cssPx(ref.current, 'var(--fs-xs)', 9);
   const all = series.flatMap((se) => se.values);

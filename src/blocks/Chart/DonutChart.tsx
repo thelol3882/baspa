@@ -1,5 +1,6 @@
 import { arc, pie } from 'd3-shape';
-import { cssPx, seriesColor, useWidth } from '@/primitives/Chart/useWidth';
+import { cssPx, useWidth } from '@/primitives/Chart/useWidth';
+import { useFormat, useSeriesColors } from '@/tokens/defaults';
 import { ChartFrame, type ChartFrameProps } from './ChartFrame';
 import s from './Chart.module.css';
 
@@ -23,8 +24,11 @@ const fmtDefault = (n: number) => n.toLocaleString('en-US').replace(/,/g, ' ')
  * Parts of a whole. The values sit in a small table beside the ring, so they
  * read as text (and copy out of the PDF) instead of hiding in thin slices.
  */
-export function DonutChart({ data, format = fmtDefault, totalLabel, sizePt = 130, ...frame }: Props) {
+export function DonutChart({ data, format: formatProp, totalLabel, sizePt = 130, ...frame }: Props) {
   const [ref] = useWidth<HTMLDivElement>();
+  const seriesColor = useSeriesColors();
+  const fmt = useFormat();
+  const format = formatProp ?? ((n: number) => fmt.number(n));
   const pt = cssPx(ref.current, '1pt', 1.333);
   const size = sizePt * pt;
   const r = size / 2;

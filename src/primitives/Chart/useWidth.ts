@@ -20,18 +20,6 @@ export function useWidth<T extends HTMLElement>() {
   return [ref, width] as const;
 }
 
-/** Series colors, all from tokens. */
-export const SERIES = [
-  'var(--c-primary)',
-  'var(--c-accent)',
-  'var(--c-info)',
-  'var(--c-success)',
-  'var(--c-warning)',
-  'var(--c-danger)',
-  'var(--c-ink-muted)',
-];
-export const seriesColor = (i: number) => SERIES[i % SERIES.length]!;
-
 /** Resolves a CSS length like var(--fs-sm) to px, for SVG layout math. */
 export function cssPx(el: Element | null, value: string, fallback: number): number {
   if (!el) return fallback;

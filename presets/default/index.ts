@@ -11,4 +11,11 @@ import '@fontsource/jetbrains-mono/400.css';
 import { definePreset } from '@/tokens/types';
 import { tokens } from './tokens';
 
-export default definePreset({ tokens });
+// Block defaults: a prop in a document wins, then these, then the kit's own.
+export default definePreset({
+  tokens,
+  defaults: {
+    citeStyle: 'apa',
+    dateStyle: 'long',
+  },
+});

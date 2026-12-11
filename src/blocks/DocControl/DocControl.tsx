@@ -2,17 +2,14 @@ import type { ReactNode } from 'react';
 import { Table, type Column } from '@/primitives/Table/Table';
 import { Badge } from '@/primitives/Badge/Badge';
 import { useDocRefs } from '@/refs';
+import { useFormat } from '@/tokens/defaults';
 import s from './DocControl.module.css';
 
-const T: Record<string, Record<'version' | 'date' | 'status' | 'author' | 'changes' | 'control', string>> = {
-  en: { version: 'Version', date: 'Date', status: 'Status', author: 'Author', changes: 'Changes', control: 'Document control' },
-  ru: { version: 'Версия', date: 'Дата', status: 'Статус', author: 'Автор', changes: 'Изменения', control: 'Сведения о документе' },
-  kk: { version: 'Нұсқа', date: 'Күні', status: 'Күйі', author: 'Автор', changes: 'Өзгерістер', control: 'Құжат туралы' },
-};
-const useT = () => T[useDocRefs().lang] ?? T.en!;
+const useT = () => useDocRefs().labels;
 
 export interface Version {
   version: string;
+  /** An ISO date ("2026-12-11") prints in the preset's date style; other text prints as given. */
   date: string;
   author?: ReactNode;
   changes: ReactNode;
@@ -31,6 +28,7 @@ export function VersionBox({
   title,
 }: {
   version: string;
+  /** An ISO date prints in the preset's date style. */
   date: string;
   /** "Draft", "For review", "Approved"… */
   status?: ReactNode;
@@ -39,9 +37,10 @@ export function VersionBox({
   title?: ReactNode;
 }) {
   const t = useT();
+  const fmt = useFormat();
   return (
     <div className={s.box}>
-      <div className={s.title}>{title ?? t.control}</div>
+      <div className={s.title}>{title ?? t.docControl}</div>
       <dl className={s.fields}>
         <div>
           <dt>{t.version}</dt>
@@ -49,7 +48,7 @@ export function VersionBox({
         </div>
         <div>
           <dt>{t.date}</dt>
-          <dd>{date}</dd>
+          <dd>{fmt.date(date)}</dd>
         </div>
         {status && (
           <div>
@@ -73,9 +72,10 @@ export function VersionBox({
 /** Revision history, newest first. */
 export function ChangeLog({ versions, caption, id }: { versions: Version[]; caption?: ReactNode; id?: string }) {
   const t = useT();
+  const fmt = useFormat();
   const cols: Column<Version & Record<string, unknown>>[] = [
     { key: 'version', header: t.version, width: '12%', render: (v) => <strong>{v.version}</strong> },
-    { key: 'date', header: t.date, width: '16%' },
+    { key: 'date', header: t.date, width: '16%', render: (v) => fmt.date(v.date) },
     ...(versions.some((v) => v.author) ? [{ key: 'author', header: t.author, width: '18%' }] : []),
     { key: 'changes', header: t.changes },
   ];

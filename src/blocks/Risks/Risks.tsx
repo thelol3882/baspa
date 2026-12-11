@@ -15,23 +15,13 @@ export interface Risk {
   owner?: ReactNode;
 }
 
-const WORDS: Record<string, [string, string, string]> = {
-  en: ['Low', 'Medium', 'High'],
-  ru: ['Низкая', 'Средняя', 'Высокая'],
-  kk: ['Төмен', 'Орташа', 'Жоғары'],
-};
-const HEAD: Record<string, { risk: string; l: string; i: string; level: string; mitigation: string; owner: string; matrixL: string; matrixI: string }> = {
-  en: { risk: 'Risk', l: 'Likelihood', i: 'Impact', level: 'Level', mitigation: 'Mitigation', owner: 'Owner', matrixL: 'Likelihood', matrixI: 'Impact' },
-  ru: { risk: 'Риск', l: 'Вероятность', i: 'Влияние', level: 'Уровень', mitigation: 'Что делаем', owner: 'Ответственный', matrixL: 'Вероятность', matrixI: 'Влияние' },
-  kk: { risk: 'Тәуекел', l: 'Ықтималдық', i: 'Әсер', level: 'Деңгей', mitigation: 'Шаралар', owner: 'Жауапты', matrixL: 'Ықтималдық', matrixI: 'Әсер' },
-};
-const pick = <T,>(m: Record<string, T>, lang: string) => m[lang] ?? m.en!;
 
 /** Score 1–9; ≥6 high, ≥3 medium. */
 export const riskScore = (r: Pick<Risk, 'likelihood' | 'impact'>) => r.likelihood * r.impact;
 const tone = (score: number) => (score >= 6 ? 'danger' : score >= 3 ? 'warning' : 'success');
 
-function Level({ value, lang }: { value: Level; lang: string }) {
+function Level({ value }: { value: Level }) {
+  const t = useDocRefs().labels;
   return (
     <span className={s.level}>
       <span className={s.pips} aria-hidden>
@@ -39,7 +29,7 @@ function Level({ value, lang }: { value: Level; lang: string }) {
           <span key={n} data-on={n <= value || undefined} />
         ))}
       </span>
-      {pick(WORDS, lang)[value - 1]}
+      {[t.low, t.medium, t.high][value - 1]}
     </span>
   );
 }
@@ -49,16 +39,15 @@ function Level({ value, lang }: { value: Level; lang: string }) {
  * both, and what's done about it. Sorted with the highest level first.
  */
 export function RiskTable({ risks, caption, id, sort = true }: { risks: Risk[]; caption?: ReactNode; id?: string; sort?: boolean }) {
-  const { lang } = useDocRefs();
-  const h = pick(HEAD, lang);
+  const h = useDocRefs().labels;
   const rows = (sort ? [...risks].sort((a, b) => riskScore(b) - riskScore(a)) : risks) as Array<Risk & Record<string, unknown>>;
   const cols: Column<Risk & Record<string, unknown>>[] = [
     { key: 'risk', header: h.risk, width: '30%' },
-    { key: 'likelihood', header: h.l, width: '13%', render: (r) => <Level value={r.likelihood} lang={lang} /> },
-    { key: 'impact', header: h.i, width: '13%', render: (r) => <Level value={r.impact} lang={lang} /> },
+    { key: 'likelihood', header: h.likelihood, width: '13%', render: (r) => <Level value={r.likelihood} /> },
+    { key: 'impact', header: h.impact, width: '13%', render: (r) => <Level value={r.impact} /> },
     {
       key: 'level',
-      header: h.level,
+      header: h.riskLevel,
       width: '9%',
       align: 'center',
       render: (r) => (
@@ -78,14 +67,13 @@ export function RiskTable({ risks, caption, id, sort = true }: { risks: Risk[]; 
  * with RiskTable for a one-glance summary.
  */
 export function RiskMatrix({ risks }: { risks: Risk[] }) {
-  const { lang } = useDocRefs();
-  const h = pick(HEAD, lang);
-  const w = pick(WORDS, lang);
+  const h = useDocRefs().labels;
+  const w = [h.low, h.medium, h.high];
   const cells: Level[] = [3, 2, 1];
   return (
     <div className={s.matrix}>
       <div className={s.axisY}>
-        {h.matrixI} <Icon name="arrow" size="0.9em" />
+        {h.impact} <Icon name="arrow" size="0.9em" />
       </div>
       <div className={s.grid}>
         {cells.map((impact) => (
@@ -111,7 +99,7 @@ export function RiskMatrix({ risks }: { risks: Risk[] }) {
         </div>
       </div>
       <div className={s.axisX}>
-        {h.matrixL} <Icon name="arrow" size="0.9em" />
+        {h.likelihood} <Icon name="arrow" size="0.9em" />
       </div>
     </div>
   );

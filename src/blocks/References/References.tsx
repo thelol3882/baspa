@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { track } from '@/app/pending';
 import { useDocRefs } from '@/refs';
+import { useDefaults } from '@/tokens/defaults';
 import { formatReferences, type CiteStyle, type CslItem, type Formatted } from './citeproc';
 import s from './References.module.css';
 
@@ -16,7 +17,8 @@ const RefsCtx = createContext<Ctx | null>(null);
  * <Cite id="…"/> in the text and <Bibliography/> where the list should print.
  * Sources are CSL-JSON, which Zotero, Mendeley and doi.org export.
  */
-export function References({ items, style = 'apa', children }: { items: CslItem[]; style?: CiteStyle; children: ReactNode }) {
+export function References({ items, style: styleProp, children }: { items: CslItem[]; style?: CiteStyle; children: ReactNode }) {
+  const style = styleProp ?? useDefaults().citeStyle;
   const { cites } = useDocRefs();
   const [formatted, setFormatted] = useState<Formatted | null>(null);
   const key = `${style}|${cites.join(',')}`;

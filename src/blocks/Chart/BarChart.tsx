@@ -1,5 +1,6 @@
 import { scaleBand, scaleLinear } from 'd3-scale';
-import { cssPx, seriesColor, useWidth } from '@/primitives/Chart/useWidth';
+import { cssPx, useWidth } from '@/primitives/Chart/useWidth';
+import { useFormat, useSeriesColors } from '@/tokens/defaults';
 import { ChartFrame, type ChartFrameProps } from './ChartFrame';
 import s from './Chart.module.css';
 
@@ -32,12 +33,15 @@ export function BarChart({
   series,
   stacked = false,
   horizontal = false,
-  format = fmtDefault,
+  format: formatProp,
   valueLabels,
   heightPt = 170,
   ...frame
 }: Props) {
   const [ref, width] = useWidth<HTMLDivElement>();
+  const seriesColor = useSeriesColors();
+  const fmt = useFormat();
+  const format = formatProp ?? ((n: number) => fmt.number(n));
   const showValues = valueLabels ?? (series.length === 1 || stacked);
   const pt = cssPx(ref.current, '1pt', 1.333);
   const fs = cssPx(ref.current, 'var(--fs-xs)', 9);

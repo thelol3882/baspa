@@ -12,4 +12,16 @@ import { definePreset } from '@/tokens/types';
 import { tokens } from './tokens';
 import logo from './logo.svg';
 
-export default definePreset({ tokens, logo });
+// Block defaults for this brand. A prop in a document still wins over these.
+export default definePreset({
+  tokens,
+  logo,
+  defaults: {
+    numberLocale: 'ru-RU',
+    currency: { symbol: '₸', position: 'after' },
+    dateStyle: 'numeric',
+    // Contracts and acts in Kazakhstan carry the organisation's stamp.
+    stamp: true,
+    chartColors: ['var(--c-primary)', 'var(--c-accent)', 'var(--c-info)', 'var(--c-ink-muted)'],
+  },
+});

@@ -4,18 +4,12 @@ import s from './Raci.module.css';
 
 type Code = 'R' | 'A' | 'C' | 'I' | 'RA' | '';
 
-const LEGEND: Record<string, string> = {
-  en: 'R responsible (does it) · A accountable (signs off) · C consulted · I informed',
-  ru: 'R исполняет · A отвечает и утверждает · C консультирует · I информируется',
-  kk: 'R орындайды · A жауап береді және бекітеді · C кеңес береді · I хабардар болады',
-};
-
 /**
  * Who does what: tasks down the side, people or roles across, R/A/C/I in the
  * cells. Common in handovers and statements of work.
  */
 export function Raci({ roles, rows, taskHeader }: { roles: string[]; rows: Array<{ task: ReactNode; cells: Code[] }>; taskHeader?: ReactNode }) {
-  const { lang } = useDocRefs();
+  const { labels } = useDocRefs();
   return (
     <div className={s.wrap}>
       <table className={s.table}>
@@ -49,7 +43,7 @@ export function Raci({ roles, rows, taskHeader }: { roles: string[]; rows: Array
           ))}
         </tbody>
       </table>
-      <div className={s.legend}>{LEGEND[lang] ?? LEGEND.en}</div>
+      <div className={s.legend}>{labels.raciLegend}</div>
     </div>
   );
 }
