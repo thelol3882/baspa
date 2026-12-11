@@ -93,7 +93,7 @@ so client data never reaches the repo; only `*-sample` documents are committed.
 | Note or warning | `Callout` with `tone` |
 | Status | `Badge` |
 | Check, cross, dot, arrow marks | `Icon` (drawn as SVG; brand fonts rarely have ✓ ✕ ■ →) |
-| Signatures | `SignatureBlock` (empty lines to sign by hand) |
+| Signatures | `SignatureBlock` (empty lines to sign by hand; `stamp: true` on a signer adds a stamp place marked М.П., or pass your own label such as "М.О."; never paste in a signature image) |
 | Layout | `Columns`, `KeepTogether`, `PageBreak`, `Landscape`, `Divider`, `Spacer` |
 | Text | `Text` (`lead`, `small`, `muted`), `Mark`, `Code`, `List` (`ordered`, `check` for checklists), `Heading`, `Figure` |
 | Contents | `Toc` (real page numbers; subsections included, `depth={1}` for top level only) |

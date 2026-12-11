@@ -68,6 +68,10 @@ Longer documents get more:
 | `QrCode` | Vector QR code, clickable in the PDF |
 | `CvHeader`, `CvSection`, `CvEntry`, `CvSkills` | A one-column CV that applicant tracking systems read correctly |
 
+`SignatureBlock` leaves empty lines to sign by hand and, per signer, an
+optional stamp place (М.П., or your own label), as contracts and acts in
+Kazakhstan have.
+
 `blocks-sample` uses nearly all of them in a technical proposal, `cv-sample`
 is a CV, and `academic-sample` cites in APA.
 

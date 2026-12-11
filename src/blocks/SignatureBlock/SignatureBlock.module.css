@@ -20,3 +20,18 @@
   color: var(--c-ink-muted);
   margin-top: var(--space-1);
 }
+/* Stamp place: a dashed ring near the size of a round organisation stamp,
+   under the signature so the stamp can overlap the signer's name, as is usual. */
+.stamp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32mm;
+  height: 32mm;
+  margin-top: var(--space-2);
+  border: 0.75pt dashed var(--c-ink-muted);
+  border-radius: 50%;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.06em;
+  color: var(--c-ink-muted);
+}

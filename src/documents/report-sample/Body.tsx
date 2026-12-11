@@ -114,7 +114,7 @@ export function Body() {
         <SignatureBlock
           signers={[
             { role: 'Подготовил', name: 'Администратор' },
-            { role: 'Согласовано', name: 'Директор академии' },
+            { role: 'Согласовано', name: 'Директор академии', stamp: true },
           ]}
         />
       </Section>
